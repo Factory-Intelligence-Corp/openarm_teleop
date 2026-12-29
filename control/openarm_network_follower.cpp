@@ -151,7 +151,10 @@ public:
         : PeriodicTimerThread(hz), control_(control), estop_(estop) {}
 
 protected:
-    void before_start() override { std::cout << "follower control thread start" << std::endl; }
+    void before_start() override {
+        PeriodicTimerThread::before_start();
+        std::cout << "follower control thread start" << std::endl;
+    }
     void after_stop() override { std::cout << "follower control thread stop" << std::endl; }
     void on_timer() override {
         if (estop_->load()) return;  // frozen: stop commanding (motors disabled in main)
